@@ -1,0 +1,29 @@
+{
+  "q": 0.9,
+  "B": 5000,
+  "iid": {
+    "passed": true,
+    "diff": 0.038623540217953944,
+    "ci_low": 0.029415748120018147,
+    "ci_high": 0.04774427060622363,
+    "p_onesided": 0.0,
+    "cluster": "iid",
+    "mean_delta": 0.3882737257160871,
+    "mean_pit": 0.34965018549813315,
+    "n_delta": 2646,
+    "n_pit": 8674
+  },
+  "node": {
+    "passed": true,
+    "diff": 0.038623540217953944,
+    "ci_low": 0.003455104250971726,
+    "ci_high": 0.07582780195415881,
+    "p_onesided": 0.0174,
+    "cluster": "node",
+    "mean_delta": 0.3882737257160871,
+    "mean_pit": 0.34965018549813315,
+    "n_delta": 2646,
+    "n_pit": 8674
+  },
+  "verdict": "source established (CI>0 under node-clustering)"
+}

@@ -1,0 +1,17 @@
+source: real
+synthetic: {n_periods: 96}
+eval:
+  train_window: 18
+  top_frac: 0.1
+  baselines: [{name: graph-ridge-a1, ridge_alpha: 1.0}]
+rsr: {hidden: 16, epochs: 20, lr: 0.01, seq_len: 6}
+stats: {n_seeds: 1, bootstrap_B: 500, block_len: null, perm_B: 5}
+decision: {go_ic_delta: 0.01, tost_delta: 0.005}
+out_dir: /tmp
+real:
+  tags: [01jun2024-31aug2024, 01sep2024-30nov2024, 01dec2024-28feb2025, 01mar2025-31may2025, 01jun2025-31aug2025, 01sep2025-30nov2025, 01dec2025-28feb2026, 01mar2026-31may2026]
+  universe_topn: 50
+  cache: sec13f_cache
+  price_source: yfinance
+  map_tickers: true
+  min_coverage: 0.6

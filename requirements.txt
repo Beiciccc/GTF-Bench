@@ -1,0 +1,13 @@
+# Core pipeline (CPU-only)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+networkx>=3.0
+pyyaml>=6.0
+# Optional: RSR-1hop / RSR-TGC(-w) models on real data
+# torch>=2.0
+# Optional: real prices (fetched at runtime, not redistributed)
+# yfinance
+# Optional: paper figures (fig_paper.py)
+# matplotlib>=3.7

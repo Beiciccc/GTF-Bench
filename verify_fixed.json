@@ -1,0 +1,66 @@
+{
+  "model_seeds": {
+    "ridge": [
+      0
+    ],
+    "rsr-1hop": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "rsr-tgc": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "null_seeds": [
+    7,
+    11,
+    17,
+    23,
+    29
+  ],
+  "cells": [
+    {
+      "model": "ridge",
+      "dL2a_mean": -0.008735664242575719,
+      "dL2a_sd": 0.0,
+      "dod_point": 0.007289691748360721,
+      "dod_ci_lower": -0.001535647760255541,
+      "p_onesided": 0.0565,
+      "p_dod_onesided": 0.0565,
+      "p_dl2_onesided": 0.9895,
+      "go_hit_rate": 0.0,
+      "robust_go": false
+    },
+    {
+      "model": "rsr-1hop",
+      "dL2a_mean": 0.0032031599855862508,
+      "dL2a_sd": 0.010974881186366728,
+      "dod_point": 0.01464825850710951,
+      "dod_ci_lower": -0.007181351848883573,
+      "p_onesided": 0.1797,
+      "p_dod_onesided": 0.1797,
+      "p_dl2_onesided": 0.3609,
+      "go_hit_rate": 0.6,
+      "robust_go": false
+    },
+    {
+      "model": "rsr-tgc",
+      "dL2a_mean": 0.005227473106879389,
+      "dL2a_sd": 0.011483966139214388,
+      "dod_point": -0.0005532437896593912,
+      "dod_ci_lower": -0.024169614841589533,
+      "p_onesided": 0.5541,
+      "p_dod_onesided": 0.5541,
+      "p_dl2_onesided": 0.3777,
+      "go_hit_rate": 0.0,
+      "robust_go": false
+    }
+  ]
+}

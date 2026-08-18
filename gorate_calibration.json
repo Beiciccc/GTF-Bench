@@ -1,0 +1,30 @@
+{
+  "design": "leak0_null_gorate_calibration",
+  "detector": "rsr-1hop",
+  "M": 24,
+  "model_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "null_seeds": [
+    7,
+    11
+  ],
+  "N": 150,
+  "T": 72,
+  "sigma_signal": 0.5,
+  "sigma_y_idio": 3.0,
+  "per_seed_fpr": 0.05833333333333334,
+  "fpr_by_threshold": {
+    "1/5": 0.2916666666666667,
+    "2/5": 0.0,
+    "3/5": 0.0,
+    "4/5": 0.0,
+    "5/5": 0.0
+  },
+  "threshold_for_fpr_le_05": "2/5",
+  "gorate_mean": 0.05833333333333334
+}

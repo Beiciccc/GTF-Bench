@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+sec13f_cache/
+*.pkl
+*.log
+.DS_Store
+figures/
+paper/

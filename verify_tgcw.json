@@ -1,0 +1,30 @@
+{
+  "modality": "co-holding",
+  "model": "rsr-tgc-w(read_weights)",
+  "model_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "null_seeds": [
+    7,
+    11,
+    17,
+    23,
+    29
+  ],
+  "cell": {
+    "model": "rsr-tgc-w",
+    "dL2a_mean": -0.004772050066991408,
+    "dL2a_sd": 0.022002795127292633,
+    "dod_point": -0.0037830132037709628,
+    "dod_ci_lower": -0.021178823488211224,
+    "p_dod_onesided": 0.6384000000000001,
+    "p_dl2_onesided": 0.5075999999999999,
+    "go_hit_rate": 0.0,
+    "empirical_mde": 0.02595479527145272,
+    "nondegeneracy_check": -0.02284692312110137
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "graph_stats": {
+    "final": {
+      "density": 1.0,
+      "mean_degree": 416.0,
+      "max_degree": 416.0,
+      "n_components": 1,
+      "w_p50": 779.0,
+      "w_p90": 1381.0,
+      "w_max": 5706.0
+    },
+    "pit_samples": {
+      "12": {
+        "density": 0.6961123408965135,
+        "mean_degree": 289.58273381294964,
+        "max_degree": 347.0,
+        "n_components": 70,
+        "w_p50": 195.0,
+        "w_p90": 433.0,
+        "w_max": 1507.0
+      },
+      "82": {
+        "density": 0.9107982844493636,
+        "mean_degree": 378.89208633093523,
+        "max_degree": 397.0,
+        "n_components": 20,
+        "w_p50": 382.0,
+        "w_p90": 722.0,
+        "w_max": 2667.0
+      },
+      "163": {
+        "density": 1.0,
+        "mean_degree": 416.0,
+        "max_degree": 416.0,
+        "n_components": 1,
+        "w_p50": 779.0,
+        "w_p90": 1381.0,
+        "w_max": 5706.0
+      }
+    }
+  },
+  "density_vs_N": {
+    "100": 1.0,
+    "200": 1.0,
+    "300": 1.0,
+    "417": 1.0
+  },
+  "degree_stratified": {
+    "median_degree": 335168.0,
+    "n_hi": 209,
+    "n_lo": 208,
+    "dl2_high_degree": -0.006273710375086316,
+    "dl2_low_degree": -0.007441538984284167
+  },
+  "constant_pred": {
+    "q": 0.99,
+    "dl2_zerofill": 0.0006318120415350505,
+    "dl2_pairwise_delete": 0.0006318120415350505,
+    "n_periods_zero": 139,
+    "n_periods_drop": 139
+  },
+  "coverage_filter": {
+    "universe_topn": 500,
+    "kept": 417,
+    "dropped": 83
+  }
+}

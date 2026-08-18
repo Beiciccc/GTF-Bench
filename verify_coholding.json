@@ -1,0 +1,72 @@
+{
+  "modality": "co-holding",
+  "null": "weight_permute",
+  "model_seeds": {
+    "ridge": [
+      0
+    ],
+    "rsr-1hop": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "rsr-tgc": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "null_seeds": [
+    7,
+    11,
+    17,
+    23,
+    29
+  ],
+  "nondegeneracy_check": 0.0,
+  "cells": [
+    {
+      "model": "ridge",
+      "dL2a_mean": -0.001454943293981968,
+      "dL2a_sd": 0.0,
+      "dod_point": -0.001252671439924667,
+      "dod_ci_lower": -0.01328789610418147,
+      "p": 0.602,
+      "p_dod_onesided": 0.602,
+      "p_dl2_onesided": 0.6585,
+      "go_hit_rate": 0.0,
+      "empirical_mde": 0.017385077488976435,
+      "robust_go": false
+    },
+    {
+      "model": "rsr-1hop",
+      "dL2a_mean": -0.0006607277999545691,
+      "dL2a_sd": 0.017431387499719387,
+      "dod_point": -0.0018107769010743784,
+      "dod_ci_lower": -0.02186662853820584,
+      "p": 0.4246,
+      "p_dod_onesided": 0.4246,
+      "p_dl2_onesided": 0.5011,
+      "go_hit_rate": 0.0,
+      "empirical_mde": 0.028458431135311067,
+      "robust_go": false
+    },
+    {
+      "model": "rsr-tgc",
+      "dL2a_mean": -7.325674717144001e-05,
+      "dL2a_sd": 0.027597746663631198,
+      "dod_point": 2.5459251014335873e-19,
+      "dod_ci_lower": -7.588167204897829e-19,
+      "p": 0.46440000000000003,
+      "p_dod_onesided": 0.46440000000000003,
+      "p_dl2_onesided": 0.5273,
+      "go_hit_rate": 0.2,
+      "empirical_mde": 1.268049665758059e-18,
+      "robust_go": false
+    }
+  ]
+}

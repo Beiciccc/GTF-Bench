@@ -1,0 +1,48 @@
+# GTF-Bench Pilot 配置（W1–W2 判别性证伪测试）
+source: synthetic            # synthetic（默认，开箱即跑）| real（按 data.py 指引接 SEC 13F+价格）
+
+leak_strength: 0.6           # 仅合成模式：注入的 graph-snapshot 泄漏强度 ∈[0,1]（真实模式无此项）
+
+synthetic:
+  n_stocks: 150
+  n_periods: 96              # ≈8 年月频；扣除训练窗后约 72 测试期
+  n_clusters: 8
+  n_holders: 60
+  filing_lag: 1              # 13F 披露滞后（期）
+
+eval:
+  train_window: 24           # walk-forward 滚动训练窗（期）
+  top_frac: 0.1              # 多空分位（decile）
+  baselines:                 # pilot 占位：真实版在此换 RSR / 自实现 GCN
+    - {name: "graph-ridge-a1",  ridge_alpha: 1.0}
+    - {name: "graph-ridge-a10", ridge_alpha: 10.0}
+
+rsr:                         # 真实 RSR 复现（--model rsr/both 时生效）
+  hidden: 16
+  epochs: 40
+  lr: 0.01
+  seq_len: 12
+
+stats:
+  n_seeds: 5                 # 跨种子稳健性（合成=重生成数据；真实=模型初始化）
+  bootstrap_B: 2000
+  block_len: null            # null=自动块长（AR(1) 启发式，回退 n^{1/3}）
+  perm_B: 15                 # 标签置换 null 次数
+
+decision:
+  go_ic_delta: 0.01          # GO 阈值：ΔL2a_solo(rank-IC) 点估计
+  tost_delta: 0.005          # 等价边界：|ΔrankIC|<此值 且 90%CI 落入则判"等价于无泄漏"
+
+out_dir: "."                 # 结果 json 与 memo 输出目录
+
+# 真实数据（把上面 source 改成 real 启用；建议先 g1_metadata.py 估 mask 定 N）
+real:
+  tags: []                   # 空=自动发现缓存里全部季度并按时间排序；最后一个=末期快照
+  exclude: [2013q2]          # 排除数据集起始异常季（p50滞后86天/amendment37%/仅68 filers）
+  universe_topn: 500         # universe=末期季 top-N 最常被持有的 CUSIP（过覆盖率筛后有效 N 更小）
+  cache: sec13f_cache
+  price_source: yfinance     # yfinance(免费,无token) | csv(本机CSV) | synthetic_structural(冒烟测试)
+  map_tickers: true          # OpenFIGI CUSIP->ticker
+  min_coverage: 0.6          # 价格覆盖率阈值（低于则剔除，缓解 survivorship 偏差并披露）
+  # openfigi_key: "xxxx"     # 可选：免费申请，把限速 25→250/min
+  # csv_dir: prices_csv      # price_source=csv 时，放 <TICKER>.csv(含 Date,Close)
