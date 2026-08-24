@@ -17,8 +17,8 @@ mpl.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "Liberation Sans"],
     "svg.fonttype": "none", "pdf.fonttype": 42,
-    "font.size": 7.2, "axes.labelsize": 7.5,
-    "xtick.labelsize": 6.8, "ytick.labelsize": 6.8, "legend.fontsize": 6.4,
+    "font.size": 8.7, "axes.labelsize": 9.0,
+    "xtick.labelsize": 8.2, "ytick.labelsize": 8.2, "legend.fontsize": 7.7,
     "axes.spines.right": False, "axes.spines.top": False,
     "axes.linewidth": 0.7, "legend.frameon": False,
     "xtick.major.width": 0.7, "ytick.major.width": 0.7, "lines.linewidth": 1.3,
@@ -35,7 +35,7 @@ OUT = os.path.join(HERE, "..", "paper", "figures"); os.makedirs(OUT, exist_ok=Tr
 J = lambda f: json.load(open(os.path.join(HERE, f)))
 
 def panel(ax, lab, x=-0.16, y=1.04):
-    ax.text(x, y, lab, transform=ax.transAxes, fontsize=8.6, fontweight="bold",
+    ax.text(x, y, lab, transform=ax.transAxes, fontsize=10.4, fontweight="bold",
             ha="left", va="bottom")
 
 def save(fig, name):
@@ -69,14 +69,14 @@ def seedluck(ax, single, single_err, five_m, five_sd, lab_single, lab_five, ylim
     ax.set_ylabel(r"$\Delta$L2  (rank-IC)")
     # point-offset keeps a fixed gap from the marker regardless of data scaling
     ax.annotate(lab_single, xy=(0, single), xytext=(8, 0), textcoords="offset points",
-                color=C_SPUR, fontsize=6.6, ha="left", va="center")
+                color=C_SPUR, fontsize=8.0, ha="left", va="center")
     return ax
 
 # (a) co-holding RSR-attention: spurious +0.041 -> 5-seed ~0
 seedluck(cA, tg_single, None, tg5["dL2a_mean"], tg5["dL2a_sd"],
          f"+{tg_single:.3f}", "", (-0.045, 0.060))
 cA.annotate(f"{tg5['dL2a_mean']:+.3f}\n±{tg5['dL2a_sd']:.3f}", xy=(1, tg5["dL2a_mean"]),
-            xytext=(8, 0), textcoords="offset points", color=C_HON, fontsize=6.6, ha="left", va="center")
+            xytext=(8, 0), textcoords="offset points", color=C_HON, fontsize=8.0, ha="left", va="center")
 cA.set_title("Co-holding · RSR-TGC", loc="center", pad=4)
 panel(cA, "a")
 
@@ -86,10 +86,10 @@ seedluck(cB, sc1["dL2a"], [[sc1["dL2a"] - sc1["dL2a_ci"][0]], [sc1["dL2a_ci"][1]
 # single-seed label sits up-and-right of its point so it clears both the error-bar cap
 # (to its left) and the 5-seed marker (to its right) in the narrowed panel
 cB.annotate(f"+{sc1['dL2a']:.3f}\n($p$=.026)", xy=(0, sc1["dL2a"]), xytext=(6, 3),
-            textcoords="offset points", color=C_SPUR, fontsize=6.6, ha="left", va="bottom")
+            textcoords="offset points", color=C_SPUR, fontsize=8.0, ha="left", va="bottom")
 cB.annotate(f"{vf1['dL2a_mean']:+.3f}\n±{vf1['dL2a_sd']:.3f}",
             xy=(1, vf1["dL2a_mean"]), xytext=(8, 0), textcoords="offset points",
-            color=C_HON, fontsize=6.6, ha="left", va="center")
+            color=C_HON, fontsize=8.0, ha="left", va="center")
 cB.set_ylabel("")   # all three panels measure the same ΔL2; label only the leftmost
 cB.set_title("Correlation · RSR-1hop", loc="center", pad=4)
 panel(cB, "b")
@@ -107,9 +107,9 @@ cC.plot(x, nch, "s--", color=C_NULL, ms=3.4, lw=1.0, zorder=2)
 cC.errorbar(x, dl, yerr=[dl_lo, dl_hi], fmt="o-", color=C_HON, ms=4.2, lw=1.2, capsize=2.4, elinewidth=0.8, zorder=3)
 cC.set_xticks(x); cC.set_xticklabels([f"{r:.0f}%" for r in ret])
 cC.set_xlim(-0.4, len(spc) - 0.6); cC.set_ylim(-0.060, 0.090)
-cC.set_xlabel("edges retained (sparsity)"); cC.set_ylabel("")
-cC.text(len(spc) - 1.05, 0.072, "null floor\n(95% CI upper)", color=C_NULL, fontsize=6.3, ha="right", va="center")
-cC.text(0.04, -0.045, r"observed $\Delta$L2", color=C_HON, fontsize=6.3, ha="left", va="bottom")
+cC.set_xlabel("edges retained"); cC.set_ylabel("")
+cC.text(len(spc) - 1.05, 0.072, "null floor\n(95% CI upper)", color=C_NULL, fontsize=7.6, ha="right", va="center")
+cC.text(0.04, -0.045, r"observed $\Delta$L2", color=C_HON, fontsize=7.6, ha="left", va="bottom")
 cC.set_title("Sparsity sweep", loc="center", pad=4)
 panel(cC, "c")
 save(fig, "fig_confounds")
@@ -127,10 +127,10 @@ pa.axhline(0.8, **ZK)
 pa.plot(eff, pw, "o-", color=C_HON, ms=4.8, lw=1.5, zorder=3)
 pa.set_xlim(-0.002, max(eff) * 1.05); pa.set_ylim(-0.04, 1.08)
 pa.set_xlabel(r"injected $\Delta$L2  (rank-IC)"); pa.set_ylabel("detection power")
-pa.text(0.0045, 1.0, "observed\neffects", color="#2E6E78", fontsize=6.3, ha="center", va="top")
-pa.text(0.023, 0.55, "real-panel\nMDE band", color=C_NULL, fontsize=6.3, ha="center", va="center")
-pa.text(0.041, 0.86, "power 0.8", color="#9A9A9A", fontsize=6.3, ha="right", va="bottom")
-pa.set_title("Semi-synthetic power curve", loc="center", pad=4, fontsize=7.2)
+pa.text(0.0045, 1.0, "observed\neffects", color="#2E6E78", fontsize=8.4, ha="center", va="top")
+pa.text(0.023, 0.55, "real-panel\nMDE band", color=C_NULL, fontsize=8.4, ha="center", va="center")
+pa.text(0.041, 0.86, "power 0.8", color="#9A9A9A", fontsize=8.4, ha="right", va="bottom")
+pa.set_title("Semi-synthetic power curve", loc="center", pad=4, fontsize=8.7)
 panel(pa, "a", x=-0.14)
 
 # (b) detectability frontier on real 13F (ridge + attention)
@@ -146,18 +146,18 @@ pb.set_xscale("log"); pb.set_xlim(0.0065, 1.7); pb.set_ylim(0, 0.020)
 pb.set_xticks([0.01, 0.1, 1]); pb.set_xticklabels(["0.01", "0.1", "1"])
 pb.xaxis.set_minor_formatter(plt.NullFormatter())
 pb.set_xlabel("graph density (log scale)"); pb.set_ylabel(r"MDE  ($\Delta$L2, rank-IC)")
-pb.text(0.42, obs * 0.55, r"observed $\leq$%.3f" % obs, color="#2E6E78", fontsize=6.3, ha="center", va="center")
+pb.text(0.42, obs * 0.55, r"observed $\leq$%.3f" % obs, color="#2E6E78", fontsize=8.4, ha="center", va="center")
 # Annotate the rightmost (complete-graph) column with a short vertical arrow onto the
 # topmost marker, so the connector never crosses either data series.
 ea_mde0 = J("exp_a_tgcw_frontier.json")["rows"][0]["mde"] if os.path.exists(
     os.path.join(HERE, "exp_a_tgcw_frontier.json")) else mde[0]
 pb.annotate("complete 13F graph\n= least detectable", xy=(1.0, ea_mde0), xytext=(1.0, 0.0197),
-            fontsize=6.3, color="#444444", ha="right", va="top",
+            fontsize=8.4, color="#444444", ha="right", va="top",
             arrowprops=dict(arrowstyle="->", color="#AAAAAA", lw=0.7,
                             shrinkA=2, shrinkB=3))
-pb.text(0.0135, 0.0005, "sparser $\\Rightarrow$ detectable\n(both detectors)", color=C_HON, fontsize=6.3, ha="left", va="bottom")
-pb.legend(loc="upper left", bbox_to_anchor=(0.0, 0.86), fontsize=6.4)
-pb.set_title("Detectability frontier: MDE vs graph density", loc="center", pad=4, fontsize=7.2)
+pb.text(0.0135, 0.0005, "sparser $\\Rightarrow$ detectable\n(both detectors)", color=C_HON, fontsize=8.4, ha="left", va="bottom")
+pb.legend(loc="upper left", bbox_to_anchor=(0.0, 0.86), fontsize=7.7)
+pb.set_title("Detectability frontier: MDE vs graph density", loc="center", pad=4, fontsize=8.7)
 panel(pb, "b", x=-0.14)
 save(fig, "fig_detect")
 
@@ -173,13 +173,13 @@ fig, ax = plt.subplots(figsize=(4.72, 1.06), gridspec_kw={"left": 0.225, "right"
 ax.axvline(0, **ZK)
 ax.axvline(mde, color=C_GOLD, lw=1.0, ls=(0, (2, 2)), zorder=1)
 # Detectability-threshold label, high in the empty top band so it never meets a CI bar.
-ax.text(mde - 0.00018, 2.66, "MDE 0.006", color="#8A6A1E", fontsize=6.3, ha="right", va="center")
+ax.text(mde - 0.00018, 2.66, "MDE 0.006", color="#8A6A1E", fontsize=8.4, ha="right", va="center")
 ax.annotate("", xy=(mde + 0.0016, 2.66), xytext=(mde + 0.00025, 2.66),
             arrowprops=dict(arrowstyle="-|>", color=C_GOLD, lw=0.8, shrinkA=0, shrinkB=0))
-ax.text(mde + 0.0019, 2.66, "detectable", color="#8A6A1E", fontsize=6.3, ha="left", va="center")
+ax.text(mde + 0.0019, 2.66, "detectable", color="#8A6A1E", fontsize=8.4, ha="left", va="center")
 # "No effect" anchor on the zero line, high in the empty top band (mirrors the MDE
 # label) so it labels the reference without crowding the Leakage CI or the x-axis.
-ax.text(-0.00022, 2.66, "no effect", color="#8C8C8C", fontsize=6.3, ha="right", va="center")
+ax.text(-0.00022, 2.66, "no effect", color="#8C8C8C", fontsize=8.4, ha="right", va="center")
 for y, (d, col, sig) in enumerate(zip(data, cols, sigs)):
     m = d["mean"]; lo, hi = d["ci"]
     hero = (y == 2)
@@ -188,12 +188,13 @@ for y, (d, col, sig) in enumerate(zip(data, cols, sigs)):
     ax.plot([m], [y], "o", color=col, ms=(8.0 if hero else 7.0),
             mec="white", mew=1.0, zorder=3)
     ax.annotate(f"{m:+.4f}   {sig}", (hi, y), xytext=(7, 0), textcoords="offset points",
-                va="center", fontsize=6.8, color=col,
+                va="center", fontsize=9.0, color=col,
                 fontweight=("bold" if hero else "normal"))
 # Decomposition cue (the thesis): the headline gap is the sum of the two parts.
 ax.text(-0.0058, 1.46, r"Total $=$ Stability $+$ Leakage", color="#555555",
-        fontsize=6.3, ha="left", va="center", style="italic")
-ax.set_yticks([0, 1, 2]); ax.set_yticklabels(labels, fontsize=7.0)
+        fontsize=8.4, ha="left", va="center", style="italic")
+ax.set_yticks([0, 1, 2]); ax.set_yticklabels(labels, fontsize=9.2)
+ax.tick_params(axis="x", labelsize=9.2)
 ax.set_ylim(-0.62, 2.78); ax.set_xlim(-0.006, 0.017)
 ax.set_xlabel(r"$\Delta$rank-IC   (daily co-holding, $K$=3,305 cross-sections)")
 ax.tick_params(axis="y", length=0)
@@ -238,18 +239,18 @@ draw_graph(pA, 0.26, avail, future, "-", C_SEC, future_lw=2.1)  # thicker teal =
 # do(g=snap) toggle arrow between the two tracks
 pA.annotate("", xy=(0.135, 0.41), xytext=(0.135, 0.585),
             arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.3, shrinkA=1, shrinkB=1))
-pA.text(0.435, 0.50, r"$\mathrm{do}(g{=}\mathrm{snap})$", fontsize=6.6, ha="center", va="center", rotation=90, color="#333333")
+pA.text(0.435, 0.50, r"$\mathrm{do}(g{=}\mathrm{snap})$", fontsize=8.0, ha="center", va="center", rotation=90, color="#333333")
 # the dE edge: dashed/grey on PIT (not yet public), solid/teal on snapshot
-pA.text(0.275, 0.905, "not yet\nfiled", fontsize=6.3, color="#8A8F94", ha="left", va="center")
-pA.text(0.295, 0.375, "$\\Delta E$", fontsize=6.8, color="#2E6E78", ha="center", va="center")
+pA.text(0.275, 0.905, "not yet\nfiled", fontsize=7.6, color="#8A8F94", ha="left", va="center")
+pA.text(0.295, 0.375, "$\\Delta E$", fontsize=8.2, color="#2E6E78", ha="center", va="center")
 # graph names, clear of the motif (nodes end at x=0.34): word label at the house annotation tier (<= title)
 # ABOVE, math identity (held one step up by the sub/superscript >=6pt floor) BELOW. Colour, not size,
 # carries the PIT-vs-snapshot semantic so the panel title stays the largest text in the panel.
-pA.text(0.50, 0.825, "PIT graph", fontsize=7.0, ha="left", va="center", color=C_HON)
+pA.text(0.50, 0.825, "PIT graph", fontsize=8.4, ha="left", va="center", color=C_HON)
 pA.text(0.50, 0.655, "$E_t^{\\mathrm{PIT}}$", fontsize=8.9, ha="left", va="center", color=C_HON)
-pA.text(0.50, 0.345, "snapshot graph", fontsize=7.0, ha="left", va="center", color="#2E6E78")
+pA.text(0.50, 0.345, "snapshot graph", fontsize=8.4, ha="left", va="center", color="#2E6E78")
 pA.text(0.50, 0.175, "$E_t^{\\mathrm{snap}}{=}E_T$", fontsize=8.9, ha="left", va="center", color="#2E6E78")
-pA.set_title("Graph-snapshot (L2) leakage", loc="center", pad=3, fontsize=7.2)
+pA.set_title("Graph-snapshot (L2) leakage", loc="center", pad=3, fontsize=8.7)
 panel(pA, "a", x=0.0, y=1.00)
 
 # ---- (b) filing-lag clock: PIT admissibility is well-defined ----
@@ -265,9 +266,9 @@ pB.set_xlim(-1.5, len(p50) + 0.5); pB.set_ylim(40, 51)
 pB.set_xticks([1, 13, 25, 37, 49]); pB.set_xticklabels(["'13", "'16", "'19", "'22", "'25"])
 pB.set_yticks([42, 45, 48])
 pB.set_xlabel("filing quarter"); pB.set_ylabel("filing lag (days)")
-pB.text(52.5, 45.3, "45-day statutory", color="#9A9A9A", fontsize=6.3, ha="right", va="bottom")
-pB.text(24, 48.7, "stable 41–45 d\n(52 quarters)", color=C_HON, fontsize=6.3, ha="center", va="center")
-pB.set_title("PIT is well-defined", loc="center", pad=3, fontsize=7.2)
+pB.text(52.5, 45.3, "45-day statutory", color="#9A9A9A", fontsize=7.6, ha="right", va="bottom")
+pB.text(24, 48.7, "stable 41–45 d\n(52 quarters)", color=C_HON, fontsize=7.6, ha="center", va="center")
+pB.set_title("PIT is well-defined", loc="center", pad=3, fontsize=8.7)
 panel(pB, "b", x=-0.26)
 
 # ---- (c) edge-set divergence: snapshot != PIT, the leakage source is real ----
@@ -283,11 +284,11 @@ pC.get_xaxis().set_minor_formatter(plt.NullFormatter())
 pC.set_yticks([0, 0.2, 0.4, 0.6]); pC.set_yticklabels(["0", "20%", "40%", "60%"])
 pC.set_xlabel("look-back horizon (log)"); pC.set_ylabel("edge-set divergence\nfrom snapshot")
 # anchor the two endpoints used in the prose
-pC.annotate("10%", xy=(0.25, 0.106), xytext=(0.27, 0.20), fontsize=6.3, color="#2E6E78", ha="left", va="bottom",
+pC.annotate("10%", xy=(0.25, 0.106), xytext=(0.27, 0.20), fontsize=7.6, color="#2E6E78", ha="left", va="bottom",
             arrowprops=dict(arrowstyle="->", color="#9AA0A6", lw=0.7))
-pC.text(13, 0.70, "70%", fontsize=6.3, color="#2E6E78", ha="right", va="bottom")
-pC.text(0.52, 0.555, "snapshot-only\nstructure\n(source)", color="#2E6E78", fontsize=6.3, ha="center", va="center", zorder=4)
-pC.set_title("snapshot $\\neq$ PIT", loc="center", pad=3, fontsize=7.2)
+pC.text(13, 0.70, "70%", fontsize=7.6, color="#2E6E78", ha="right", va="bottom")
+pC.text(0.52, 0.555, "snapshot-only\nstructure\n(source)", color="#2E6E78", fontsize=7.6, ha="center", va="center", zorder=4)
+pC.set_title("snapshot $\\neq$ PIT", loc="center", pad=3, fontsize=8.7)
 panel(pC, "c", x=-0.30)
 save(fig, "fig_pit_motivation")
 
