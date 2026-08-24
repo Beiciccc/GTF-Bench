@@ -168,18 +168,18 @@ data = [e["dod_leakage"], e["stability"], e["dl2"]]      # bottom -> top
 cols = [C_SPUR, C_SEC, C_HON]
 sigs = ["$p$=0.20  (n.s.)", "$p$=0.016", "$p$<0.001"]
 mde = e["dl2"]["mde"]
-fig, ax = plt.subplots(figsize=(4.72, 1.06), gridspec_kw={"left": 0.225, "right": 0.985, "bottom": 0.26, "top": 0.95})
+fig, ax = plt.subplots(figsize=(4.72, 1.22), gridspec_kw={"left": 0.225, "right": 0.985, "bottom": 0.235, "top": 0.955})
 # Reference lines: zero (no effect) and gold MDE (detectability threshold).
 ax.axvline(0, **ZK)
 ax.axvline(mde, color=C_GOLD, lw=1.0, ls=(0, (2, 2)), zorder=1)
 # Detectability-threshold label, high in the empty top band so it never meets a CI bar.
-ax.text(mde - 0.00018, 2.66, "MDE 0.006", color="#8A6A1E", fontsize=8.4, ha="right", va="center")
-ax.annotate("", xy=(mde + 0.0016, 2.66), xytext=(mde + 0.00025, 2.66),
+ax.text(mde - 0.00018, 2.54, "MDE 0.006", color="#8A6A1E", fontsize=9.2, ha="right", va="center")
+ax.annotate("", xy=(mde + 0.0016, 2.54), xytext=(mde + 0.00025, 2.54),
             arrowprops=dict(arrowstyle="-|>", color=C_GOLD, lw=0.8, shrinkA=0, shrinkB=0))
-ax.text(mde + 0.0019, 2.66, "detectable", color="#8A6A1E", fontsize=8.4, ha="left", va="center")
+ax.text(mde + 0.0019, 2.54, "detectable", color="#8A6A1E", fontsize=9.2, ha="left", va="center")
 # "No effect" anchor on the zero line, high in the empty top band (mirrors the MDE
 # label) so it labels the reference without crowding the Leakage CI or the x-axis.
-ax.text(-0.00022, 2.66, "no effect", color="#8C8C8C", fontsize=8.4, ha="right", va="center")
+ax.text(-0.00022, 2.54, "no effect", color="#8C8C8C", fontsize=9.2, ha="right", va="center")
 for y, (d, col, sig) in enumerate(zip(data, cols, sigs)):
     m = d["mean"]; lo, hi = d["ci"]
     hero = (y == 2)
@@ -191,11 +191,11 @@ for y, (d, col, sig) in enumerate(zip(data, cols, sigs)):
                 va="center", fontsize=9.0, color=col,
                 fontweight=("bold" if hero else "normal"))
 # Decomposition cue (the thesis): the headline gap is the sum of the two parts.
-ax.text(-0.0058, 1.46, r"Total $=$ Stability $+$ Leakage", color="#555555",
-        fontsize=8.4, ha="left", va="center", style="italic")
-ax.set_yticks([0, 1, 2]); ax.set_yticklabels(labels, fontsize=9.2)
+ax.text(-0.0054, 1.50, r"Total $=$ Stability $+$ Leakage", color="#555555",
+        fontsize=9.2, ha="left", va="center", style="italic")
+ax.set_yticks([0, 1, 2]); ax.set_yticklabels(labels, fontsize=8.8, linespacing=0.95)
 ax.tick_params(axis="x", labelsize=9.2)
-ax.set_ylim(-0.62, 2.78); ax.set_xlim(-0.006, 0.017)
+ax.set_ylim(-0.58, 2.66); ax.set_xlim(-0.006, 0.017)
 ax.set_xlabel(r"$\Delta$rank-IC   (daily co-holding, $K$=3,305 cross-sections)")
 ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
