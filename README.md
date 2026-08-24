@@ -8,7 +8,7 @@ GNN stock-selection backtests routinely build their relation graph from a single
 end-of-sample snapshot. If edges take effect before their disclosure date, the graph
 can leak future information. GTF-Bench turns that snapshot-versus-point-in-time (PIT)
 choice into a **single controlled variable** on a real SEC Form 13F co-holding graph
-(417 stocks, 164 monthly cross-sections, 2013–2026), and pairs it with a falsifiable
+(417 stocks, 164 monthly cross-sections, Nov 2012–Jun 2026), and pairs it with a falsifiable
 audit protocol: multi-seed replication, non-degenerate null floors, paired
 difference-of-differences tests, sparsity sweeps, multiple-comparison control, and
 power/TOST analysis.
@@ -31,7 +31,7 @@ Real-data pipeline (all inputs are public; ~2.9 GB of SEC ZIPs):
 
 ```bash
 export SEC_UA="your-name your-email@example.edu"   # SEC requires a contact User-Agent
-bash download_13f.sh                                # 53 quarters of Form 13F (2013Q2–2026Q1)
+bash download_13f.sh                                # 53 quarters of Form 13F (2013Q2–2026Q2)
 pip install yfinance torch                          # prices fetched at runtime; RSR models
 python run_pilot.py --source real --model rsr
 ```
@@ -44,7 +44,9 @@ cost is ≈ $0.
 ## Reproducing the paper
 
 Each experiment writes a JSON that the paper's numbers are drawn from verbatim; the
-committed JSONs are the exact run artifacts behind the camera-ready.
+committed JSONs are the exact run artifacts behind the camera-ready. (Exception: the
+long–short Sharpe pair quoted in the paper, -0.46 to +0.95, is a run-log figure from the
+single-seed diagnostic and is not stored in any JSON; every other headline number is.)
 
 | Paper section | Script | Result JSON |
 |---|---|---|
