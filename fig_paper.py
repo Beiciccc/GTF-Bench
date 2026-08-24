@@ -127,7 +127,7 @@ pa.axhline(0.8, **ZK)
 pa.plot(eff, pw, "o-", color=C_HON, ms=4.8, lw=1.5, zorder=3)
 pa.set_xlim(-0.002, max(eff) * 1.05); pa.set_ylim(-0.04, 1.08)
 pa.set_xlabel(r"injected $\Delta$L2  (rank-IC)"); pa.set_ylabel("detection power")
-pa.text(0.0045, 1.0, "observed\neffects", color="#2E6E78", fontsize=8.4, ha="center", va="top")
+pa.text(0.0008, 1.0, "observed\neffects", color="#2E6E78", fontsize=8.4, ha="left", va="top")
 pa.text(0.023, 0.55, "real-panel\nMDE band", color=C_NULL, fontsize=8.4, ha="center", va="center")
 pa.text(0.041, 0.86, "power 0.8", color="#9A9A9A", fontsize=8.4, ha="right", va="bottom")
 pa.set_title("Semi-synthetic power curve", loc="center", pad=4, fontsize=8.7)
@@ -151,13 +151,13 @@ pb.text(0.42, obs * 0.55, r"observed $\leq$%.3f" % obs, color="#2E6E78", fontsiz
 # topmost marker, so the connector never crosses either data series.
 ea_mde0 = J("exp_a_tgcw_frontier.json")["rows"][0]["mde"] if os.path.exists(
     os.path.join(HERE, "exp_a_tgcw_frontier.json")) else mde[0]
-pb.annotate("complete 13F graph\n= least detectable", xy=(1.0, ea_mde0), xytext=(1.0, 0.0197),
+pb.annotate("complete 13F graph\n= least detectable", xy=(1.0, ea_mde0), xytext=(0.60, 0.0196),
             fontsize=8.4, color="#444444", ha="right", va="top",
             arrowprops=dict(arrowstyle="->", color="#AAAAAA", lw=0.7,
                             shrinkA=2, shrinkB=3))
 pb.text(0.0135, 0.0005, "sparser $\\Rightarrow$ detectable\n(both detectors)", color=C_HON, fontsize=8.4, ha="left", va="bottom")
 pb.legend(loc="upper left", bbox_to_anchor=(0.0, 0.86), fontsize=7.7)
-pb.set_title("Detectability frontier: MDE vs graph density", loc="center", pad=4, fontsize=8.7)
+pb.set_title("Detectability frontier", loc="center", pad=4, fontsize=8.7)
 panel(pb, "b", x=-0.14)
 save(fig, "fig_detect")
 
@@ -250,8 +250,8 @@ pA.text(0.50, 0.825, "PIT graph", fontsize=8.4, ha="left", va="center", color=C_
 pA.text(0.50, 0.655, "$E_t^{\\mathrm{PIT}}$", fontsize=8.9, ha="left", va="center", color=C_HON)
 pA.text(0.50, 0.345, "snapshot graph", fontsize=8.4, ha="left", va="center", color="#2E6E78")
 pA.text(0.50, 0.175, "$E_t^{\\mathrm{snap}}{=}E_T$", fontsize=8.9, ha="left", va="center", color="#2E6E78")
-pA.set_title("Graph-snapshot (L2) leakage", loc="center", pad=3, fontsize=8.7)
-panel(pA, "a", x=0.0, y=1.00)
+pA.set_title("Graph-snapshot leakage", loc="center", pad=3, fontsize=8.7)
+panel(pA, "a", x=-0.10, y=1.04)
 
 # ---- (b) filing-lag clock: PIT admissibility is well-defined ----
 fl = m1["filing_lag"]; p50 = np.array(fl["lag_p50"])
@@ -282,7 +282,7 @@ pC.set_xlim(hm.min() * 0.9, hm.max() * 1.15); pC.set_ylim(0, 0.78)
 pC.set_xticks([0.25, 1, 4, 13]); pC.set_xticklabels(["1q", "1y", "4y", "13y"])
 pC.get_xaxis().set_minor_formatter(plt.NullFormatter())
 pC.set_yticks([0, 0.2, 0.4, 0.6]); pC.set_yticklabels(["0", "20%", "40%", "60%"])
-pC.set_xlabel("look-back horizon (log)"); pC.set_ylabel("edge-set divergence\nfrom snapshot")
+pC.set_xlabel("look-back horizon (log)"); pC.set_ylabel("edge-set divergence\nfrom snapshot", labelpad=1)
 # anchor the two endpoints used in the prose
 pC.annotate("10%", xy=(0.25, 0.106), xytext=(0.27, 0.20), fontsize=7.6, color="#2E6E78", ha="left", va="bottom",
             arrowprops=dict(arrowstyle="->", color="#9AA0A6", lw=0.7))
